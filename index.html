@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nursing Love - Học Điều Dưỡng Thật Vui</title>
+    <style>
+        :root {
+            --bg-body: #fff5f7;
+            --primary-pink: #ffafcc;
+            --secondary-blue: #a2d2ff;
+            --mint-green: #bdf2d5;
+            --text-color: #5d5d5d;
+            --white: #ffffff;
+            --accent-purple: #cdb4db;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg-body);
+            color: var(--text-color);
+            margin: 0; padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        header { 
+            background: var(--primary-pink); 
+            padding: 50px 20px; 
+            text-align: center; 
+            color: white;
+            border-bottom: 8px solid #ff8fab;
+        }
+        header h1 { font-size: 3.5rem; margin: 0; text-shadow: 3px 3px #ff8fab; }
+
+        nav { 
+            display: flex; justify-content: center; gap: 15px; 
+            padding: 15px; background: var(--white);
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 4px 15px rgba(255,175,204,0.3);
+        }
+        nav a { 
+            text-decoration: none; font-weight: bold; 
+            padding: 12px 25px; border-radius: 30px; 
+            background: var(--secondary-blue); color: white;
+            transition: 0.3s;
+        }
+        nav a:hover { transform: translateY(-3px); background: var(--accent-purple); }
+
+        .container { max-width: 1000px; margin: 30px auto; padding: 30px; background: white; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+
+        .section { display: none; animation: slideUp 0.6s ease; }
+        .active { display: block; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 { color: #ff8fab; border-left: 10px solid var(--primary-pink); padding-left: 15px; margin-top: 40px; }
+        .info-card { background: #fdf2f5; padding: 25px; border-radius: 25px; margin: 20px 0; line-height: 1.8; }
+        .medical-img { width: 100%; border-radius: 20px; margin: 20px 0; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        
+        /* Bảng & Danh sách lộ trình */
+        table { width:100%; border-collapse: collapse; margin-top: 15px; background: white; border-radius: 15px; overflow: hidden; }
+        th { background-color: var(--primary-pink); color: white; padding: 12px; }
+        td { padding: 12px; border: 1px solid #eee; }
+
+        .step-container { border-left: 4px dashed var(--secondary-blue); margin-left: 20px; padding-left: 30px; position: relative; }
+        .step-item { margin-bottom: 30px; }
+        .step-item::before { 
+            content: "✨"; position: absolute; left: -18px; 
+            background: white; border-radius: 50%; padding: 2px;
+        }
+
+        /* Quiz Styles */
+        .quiz-box { text-align: center; padding: 20px; }
+        .progress-container { width: 100%; height: 15px; background: #eee; border-radius: 10px; margin-bottom: 30px; overflow: hidden; }
+        #progress-fill { height: 100%; background: var(--primary-pink); width: 0%; transition: 0.4s; }
+        .question-text { font-size: 1.4rem; font-weight: bold; color: var(--primary-pink); margin-bottom: 30px; min-height: 80px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .opt-btn { 
+            padding: 20px; border: 3px solid var(--secondary-blue); 
+            border-radius: 20px; background: white; cursor: pointer; 
+            font-size: 1.1rem; transition: 0.2s;
+        }
+        .opt-btn:hover { background: #f0f8ff; transform: scale(1.02); }
+        
+        .result-card { background: #fdf2f5; padding: 40px; border-radius: 30px; border: 4px dashed var(--primary-pink); text-align: center; }
+        .reload-btn { background: var(--secondary-blue); color: white; border: none; padding: 15px 40px; border-radius: 30px; cursor: pointer; font-size: 1.2rem; }
+
+        footer { text-align: center; padding: 40px; color: #bbb; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🩺 Nursing Love ✨</h1>
+    <p>Học tập chuyên nghiệp - Trái tim ấm áp</p>
+</header>
+
+<nav>
+    <a href="javascript:void(0)" onclick="showSection('theory')">📚 Kiến Thức</a>
+    <a href="javascript:void(0)" onclick="showSection('roadmap')">🗺️ Lộ Trình</a>
+    <a href="javascript:void(0)" onclick="showSection('quiz')">📝 Trắc Nghiệm</a>
+</nav>
+
+<div class="container">
+    
+    <div id="theory" class="section active">
+        <h2>🌸 Chuyên Ngành Điều Dưỡng</h2>
+        <div class="info-card">
+            <h3>1. Khái Niệm & Vai Trò</h3>
+            <p>Điều dưỡng là một nghề nghiệp trong hệ thống y tế tập trung vào việc chăm sóc cá nhân, gia đình và cộng đồng. Người điều dưỡng đóng vai trò là người chăm sóc, người giáo dục sức khỏe và người bào chữa cho quyền lợi của bệnh nhân.</p>
+            <img src="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?auto=format&fit=crop&w=1000&q=80" class="medical-img" alt="Điều dưỡng chăm sóc bệnh nhân">
+        </div>
+
+        <div class="info-card">
+            <h3>2. Quy Tắc "5 ĐÚNG" Chuẩn Y Khoa</h3>
+            <p>Đây là quy tắc bắt buộc để đảm bảo an toàn tính mạng cho người bệnh khi dùng thuốc:</p>
+            <table>
+                <tr><th>Nguyên tắc</th><th>Nội dung kiểm tra</th></tr>
+                <tr><td><b>1. ĐÚNG Người bệnh</b></td><td>Hỏi tên, kiểm tra vòng đeo tay, số buồng, số giường.</td></tr>
+                <tr><td><b>2. ĐÚNG Thuốc</b></td><td>Kiểm tra tên thuốc trên nhãn 3 lần.</td></tr>
+                <tr><td><b>3. ĐÚNG Liều dùng</b></td><td>Kiểm tra hàm lượng và tính toán chính xác theo y lệnh.</td></tr>
+                <tr><td><b>4. ĐÚNG Đường dùng</b></td><td>Tiêm bắp, uống, tiêm tĩnh mạch... phải thực hiện chính xác.</td></tr>
+                <tr><td><b>5. ĐÚNG Thời gian</b></td><td>Đảm bảo khoảng cách giữa các liều thuốc.</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="roadmap" class="section">
+        <h2>🗺️ Lộ Trình Chi Tiết Ngành Điều Dưỡng</h2>
+        
+        <div class="step-container">
+            <div class="step-item">
+                <h3 style="color: var(--secondary-blue);">Giai đoạn 1: Đào tạo chính quy (3 - 4 năm)</h3>
+                <div class="info-card">
+                    <p>Đây là nền tảng quan trọng nhất để hình thành tư duy y khoa.</p>
+                    <ul>
+                        <li><b>Năm 1:</b> Học các môn đại cương và khoa học cơ bản (Giải phẫu, Sinh lý, Vi sinh, Ký sinh trùng).</li>
+                        <li><b>Năm 2:</b> Bắt đầu học Điều dưỡng cơ bản và các kỹ năng tiền lâm sàng tại phòng thực hành (Skill-lab).</li>
+                        <li><b>Năm 3 & 4:</b> Đi thực tập tại bệnh viện ở các khoa: Nội, Ngoại, Sản, Nhi, Truyền nhiễm.</li>
+                        <li><b>Kết quả:</b> Nhận bằng Cử nhân hoặc Cao đẳng Điều dưỡng.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h3 style="color: var(--secondary-blue);">Giai đoạn 2: Thực hành lâm sàng & Cấp chứng chỉ (18 tháng)</h3>
+                <div class="info-card">
+                    <p>Sau khi tốt nghiệp, bạn chưa được phép hành nghề độc lập ngay.</p>
+                    <ul>
+                        <li>Phải thực hành tại các cơ sở y tế có giường bệnh trong thời gian 18 tháng liên tục.</li>
+                        <li>Được các bác sĩ và điều dưỡng trưởng hướng dẫn trực tiếp trên người bệnh.</li>
+                        <li><b>Kết quả:</b> Được cấp <b>Chứng chỉ hành nghề (CCHN)</b> bởi Bộ Y tế hoặc Sở Y tế.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h3 style="color: var(--secondary-blue);">Giai đoạn 3: Chuyên khoa hóa & Việc làm</h3>
+                <div class="info-card">
+                    <p>Sau khi có CCHN, bạn có thể lựa chọn hướng đi chuyên sâu phù hợp với năng lực:</p>
+                    <ul>
+                        <li><b>Điều dưỡng lâm sàng:</b> Làm việc tại các khoa chuyên sâu (Hồi sức cấp cứu, Gây mê hồi sức, Thận nhân tạo...).</li>
+                        <li><b>Điều dưỡng cộng đồng:</b> Làm việc tại trung tâm y tế, trạm y tế hoặc chăm sóc tại nhà.</li>
+                        <li><b>Lao động nước ngoài:</b> Học thêm ngoại ngữ để làm việc tại Nhật Bản, Đức, Canada (các thị trường đang rất cần điều dưỡng).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <h3 style="color: var(--secondary-blue);">Giai đoạn 4: Nâng cao & Quản lý (Trên 5 năm)</h3>
+                <div class="info-card">
+                    <p>Phát triển sự nghiệp lên các tầm cao mới về học thuật và quản lý.</p>
+                    <ul>
+                        <li><b>Học thuật:</b> Thi cao học để trở thành Thạc sĩ, Tiến sĩ hoặc Điều dưỡng chuyên khoa I/II.</li>
+                        <li><b>Quản lý:</b> Trở thành Điều dưỡng trưởng khoa, Điều dưỡng trưởng bệnh viện.</li>
+                        <li><b>Giảng dạy:</b> Trở thành giảng viên tại các trường đại học, cao đẳng y tế.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz" class="section">
+        <div class="quiz-box" id="quiz-content">
+            <div class="progress-container"><div id="progress-fill"></div></div>
+            <div id="question-text" class="question-text">Đang tải...</div>
+            <div id="options-container" class="options-grid"></div>
+            <div class="score-board">Câu: <span id="current-q-num">1</span>/30 | Đúng: <span id="correct-count">0</span></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2024 Nursing Love - Hãy luôn tận tâm vì người bệnh! 💖</p>
+</footer>
+
+<script>
+    const questions = [
+        { q: "Vị trí tiêm bắp mông an toàn nhất?", a: ["1/4 trên ngoài", "1/4 dưới ngoài", "1/4 trên trong", "Vùng giữa"], c: 0 },
+        { q: "Dấu hiệu sinh tồn gồm?", a: ["Cân nặng, Nhịp thở", "Mạch, Nhiệt, HA, Nhịp thở", "Nhóm máu, HA", "Chiều cao, Cân nặng"], c: 1 },
+        { q: "Góc tiêm dưới da chuẩn là?", a: ["15-30 độ", "45-60 độ", "90 độ", "10-15 độ"], c: 1 },
+        { q: "Quy tắc 5 đúng gồm: Đúng bệnh nhân, thuốc, liều, đường dùng và...?", a: ["Đúng thời gian", "Đúng giá", "Đúng bác sĩ", "Đúng địa chỉ"], c: 0 },
+        { q: "Mạch bình thường người lớn?", a: ["40-60", "60-100", "100-120", "120-140"], c: 1 },
+        { q: "Túi rác y tế lây nhiễm màu gì?", a: ["Xanh", "Vàng", "Đen", "Trắng"], c: 1 },
+        { q: "Rửa tay thường quy có mấy bước?", a: ["5", "6", "7", "8"], c: 1 },
+        { q: "Sát khuẩn tay nhanh trong bao lâu?", a: ["5s", "10s", "20-30s", "60s"], c: 2 },
+        { q: "Tư thế bệnh nhân khó thở?", a: ["Nằm sấp", "Nằm ngửa", "Tư thế Fowler", "Nằm nghiêng"], c: 2 },
+        { q: "Huyết áp tâm thu bình thường?", a: ["<90", "90-130", "140-160", ">160"], c: 1 },
+        { q: "Sốc phản vệ ưu tiên thuốc gì?", a: ["Paracetamol", "Insulin", "Adrenaline", "Vitamin"], c: 2 },
+        { q: "Hạ đường huyết gây triệu chứng?", a: ["Vã mồ hôi, run", "Sốt cao", "Táo bón", "Vàng da"], c: 0 },
+        { q: "Mục đích thay băng chính?", a: ["Làm sạch", "Giảm đau", "Ngừa nhiễm khuẩn/Theo dõi", "Thẩm mỹ"], c: 2 },
+        { q: "Trước khi cho ăn qua ống thông?", a: ["Uống nước", "Kiểm tra vị trí ống", "Hút hết dịch", "Nằm sấp"], c: 1 },
+        { q: "Bụng cứng như gỗ là dấu hiệu?", a: ["Viêm dạ dày", "Thủng tạng rỗng", "Tiêu chảy", "Rối loạn"], c: 1 },
+        { q: "Tỷ lệ ép tim/thổi ngạt?", a: ["15/2", "30/2", "5/1", "10/2"], c: 1 },
+        { q: "Dung dịch rửa vết thương bẩn?", a: ["Cồn 90", "Oxy già", "Nước cất", "Dầu gió"], c: 1 },
+        { q: "Ưu tiên sau mổ?", a: ["Ăn ngay", "Theo dõi DHST/vết mổ", "Đi lại ngay", "Thay băng"], c: 1 },
+        { q: "Nhịp thở sơ sinh?", a: ["16-20", "20-30", "40-60", "10-15"], c: 2 },
+        { q: "Tiêm chủng trẻ < 1 tuổi ở đâu?", a: ["Cơ delta", "Mông", "Đùi", "Bụng"], c: 2 },
+        { q: "Tiêu chảy nguy hiểm khi?", a: ["Khóc", "Đòi ăn", "Mắt trũng/véo da chậm", "Tiểu nhiều"], c: 2 },
+        { q: "Sữa mẹ tốt nhất đến khi nào?", a: ["6 tháng", "12 tháng", "24 tháng", "18 tháng"], c: 2 },
+        { q: "Sau đẻ giờ đầu theo dõi gì?", a: ["Co tử cung/chảy máu", "Màu da", "Cân nặng", "Đi lại"], c: 0 },
+        { q: "Bệnh nhân ngã làm gì trước?", a: ["Bế lên", "Mắng", "Đánh giá ý thức/chấn thương", "Tìm người nhà"], c: 2 },
+        { q: "Tôn trọng bệnh nhân là?", a: ["Gọi số giường", "Gõ cửa trước khi vào", "Nói chuyện riêng", "Xem điện thoại"], c: 1 },
+        { q: "Xoay trở phòng loét mỗi?", a: ["1 giờ", "2 giờ", "4 giờ", "8 giờ"], c: 1 },
+        { q: "Ống Foley dẫn lưu gì?", a: ["Thức ăn", "Khí", "Nước tiểu", "Dịch phổi"], c: 2 },
+        { q: "Nhiệt độ nước tắm trẻ em?", a: ["25", "37-38", "45", "15"], c: 1 },
+        { q: "Giao tiếp mắt thể hiện?", a: ["Sợ hãi", "Lắng nghe/Thấu hiểu", "Kiểm tra mắt", "Không gì"], c: 1 },
+        { q: "Bước cuối Quy trình ĐD?", a: ["Nhận định", "Lập kế hoạch", "Thực hiện", "Lượng giá"], c: 3 }
+    ];
+
+    let currentIdx = 0, score = 0;
+    const sndCorrect = new Audio('https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3');
+    const sndWrong = new Audio('https://assets.mixkit.co/active_storage/sfx/2959/2959-preview.mp3');
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'quiz') resetQuiz();
+    }
+
+    function resetQuiz() {
+        currentIdx = 0; score = 0;
+        document.getElementById('quiz-content').innerHTML = `
+            <div class="progress-container"><div id="progress-fill"></div></div>
+            <div id="question-text" class="question-text"></div>
+            <div id="options-container" class="options-grid"></div>
+            <div class="score-board">Câu: <span id="current-q-num">1</span>/30 | Đúng: <span id="correct-count">0</span></div>
+        `;
+        updateQuestion();
+    }
+
+    function updateQuestion() {
+        const q = questions[currentIdx];
+        document.getElementById('question-text').innerText = `Câu ${currentIdx+1}: ${q.q}`;
+        document.getElementById('current-q-num').innerText = currentIdx+1;
+        document.getElementById('correct-count').innerText = score;
+        document.getElementById('progress-fill').style.width = `${(currentIdx/30)*100}%`;
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        q.a.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.innerText = opt;
+            btn.onclick = () => check(i);
+            container.appendChild(btn);
+        });
+    }
+
+    function check(i) {
+        const correct = questions[currentIdx].c;
+        const btns = document.querySelectorAll('.opt-btn');
+        btns.forEach(b => b.disabled = true);
+        if(i === correct) {
+            sndCorrect.play();
+            btns[i].style.background = "#bdf2d5";
+            score++;
+        } else {
+            sndWrong.play();
+            btns[i].style.background = "#ffafcc";
+            btns[correct].style.background = "#bdf2d5";
+        }
+        setTimeout(() => {
+            currentIdx++;
+            if(currentIdx < 30) updateQuestion();
+            else showResult();
+        }, 1200);
+    }
+
+    function showResult() {
+        let rank = score >= 25 ? "Xuất Sắc! 🌟" : score >= 15 ? "Khá Tốt! 🌸" : "Cần Cố Gắng! 💧";
+        document.getElementById('quiz-content').innerHTML = `
+            <div class="result-card">
+                <h2>Kết quả: ${score}/30</h2>
+                <h3 style="color: #ff8fab">${rank}</h3>
+                <button class="reload-btn" onclick="resetQuiz()">Làm lại bài thi</button>
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>
